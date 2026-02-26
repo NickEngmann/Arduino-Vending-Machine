@@ -7,12 +7,18 @@
 #define LCD_CD A2 
 #define LCD_WR A1 
 #define LCD_RD A0 
-#define LCD_RESET A4 
+#define LCD_RESET A4
 
 #define TS_MINX 204
 #define TS_MINY 195
 #define TS_MAXX 948
 #define TS_MAXY 910
+
+// Servo pin definitions
+#define SERVO1_PIN 45
+#define SERVO2_PIN 46
+#define SERVO3_PIN 50
+#define SERVO4_PIN 52
 
 #define YP A2  // must be an analog pin, use "An" notation!
 #define XM A3  // must be an analog pin, use "An" notation!
