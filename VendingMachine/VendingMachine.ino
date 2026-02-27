@@ -125,9 +125,11 @@ void findButton(){
  
      p.x = map(p.x, TS_MAXX, TS_MINX, 0, 320);
      p.y = map(p.y, TS_MAXY, TS_MINY, 0, 240);
-         
-     if(p.x>10 && p.x<145 && p.y>80 && p.y<140 && buttonEnabled)// The user has pressed inside the red rectangle
-     {
+     
+     // Check if button press is within any button bounds
+     int buttonPressed = checkButtonPress(p.x, p.y);
+     
+     if (buttonPressed > 0 && buttonEnabled) {
       buttonEnabled = false; //Disable button
           
       //This is important, because the libraries are sharing pins
@@ -135,52 +137,44 @@ void findButton(){
       pinMode(YP, OUTPUT);
       clear_LCD();      
       thanks();
-      Servo1();
-      break;
-     }
-
-     if(p.x>175 && p.x<310 && p.y>80 && p.y<140 && buttonEnabled)// The user has pressed inside the red rectangle
-     {
-      buttonEnabled = false; //Disable button
-          
-      //This is important, because the libraries are sharing pins
-      pinMode(XM, OUTPUT);
-      pinMode(YP, OUTPUT);
       
-      clear_LCD();      
-      thanks();
-      Servo2();
-      break;
-     }
-
-     if(p.x>10 && p.x<145 && p.y>160 && p.y<220 && buttonEnabled)// The user has pressed inside the red rectangle
-     {
-      buttonEnabled = false; //Disable button
-          
-      //This is important, because the libraries are sharing pins
-      pinMode(XM, OUTPUT);
-      pinMode(YP, OUTPUT);  
-      clear_LCD();      
-      thanks();
-      Servo3();
-      break;
-     }
-
-     if(p.x>175 && p.x<310 && p.y>160 && p.y<220 && buttonEnabled)// The user has pressed inside the red rectangle
-     {
-      buttonEnabled = false; //Disable button
-          
-      //This is important, because the libraries are sharing pins
-      pinMode(XM, OUTPUT);
-      pinMode(YP, OUTPUT);
-      clear_LCD();      
-      thanks();
-      Servo4();
+      // Activate the appropriate servo based on button pressed
+      if (buttonPressed == 1) Servo1();
+      else if (buttonPressed == 2) Servo2();
+      else if (buttonPressed == 3) Servo3();
+      else if (buttonPressed == 4) Servo4();
+      
       break;
      }
      delay(10);  
     }
   }
+}
+
+/*
+ * checkButtonPress(x, y)
+ * Checks if the given coordinates fall within any button bounds.
+ * Returns 1-4 for button numbers, or 0 if no button pressed.
+ * This improves code maintainability by centralizing button coordinate logic.
+ */
+int checkButtonPress(int x, int y) {
+  // Button 1: x: 10-145, y: 80-140
+  if (x > 10 && x < 145 && y > 80 && y < 140) {
+    return 1;
+  }
+  // Button 2: x: 175-310, y: 80-140
+  if (x > 175 && x < 310 && y > 80 && y < 140) {
+    return 2;
+  }
+  // Button 3: x: 10-145, y: 160-220
+  if (x > 10 && x < 145 && y > 160 && y < 220) {
+    return 3;
+  }
+  // Button 4: x: 175-310, y: 160-220
+  if (x > 175 && x < 310 && y > 160 && y < 220) {
+    return 4;
+  }
+  return 0; // No button pressed
 }
 void clear_LCD(){
     //Erase the screen
